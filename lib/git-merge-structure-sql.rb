@@ -245,6 +245,11 @@ class StructureSqlMergeDriver
           git_dir = `git rev-parse --git-dir`.chomp
 
           if $?.success?
+            # Check the Rails schema relative to the repository root, even from a subdirectory.
+            path = `git rev-parse --show-cdup`.chomp + 'db/structure.sql'
+            attr = `git check-attr -z merge -- #{path.shellescape}`
+            exit if $?.success? && attr.split("\0").last == driver_name
+
             File.expand_path(File.join('info', 'attributes'), git_dir)
           else
             raise "not in a git directory"
