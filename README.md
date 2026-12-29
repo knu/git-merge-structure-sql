@@ -41,6 +41,11 @@ run this:
 
     $ git-merge-structure-sql --install=local
 
+This defines the driver in the repository's Git configuration.  If Git
+already selects `merge-structure-sql` for `db/structure.sql` (for example,
+via `.gitattributes` or `db/.gitattributes`), the installer leaves
+`.git/info/attributes` untouched.  Otherwise it adds the local rule there.
+
 ## Usage
 
 Once enabled, Git should call this driver as necessary when it needs
